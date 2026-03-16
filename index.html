@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>禪茶 · 陶瓷 | 靜心品茗 手作器物</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- 2. 專屬 CSS 樣式 --- */
+        :root {
+            --cream: #f9f3e9;
+            --stone: #e1d7cf;
+            --tea-green: #b7c9b1;
+            --clay: #9c7e6b;
+            --deep-forest: #3f4a3c;
+            --ink: #2f3a2c;
+            --shadow: rgba(60, 50, 40, 0.08);
+            --font-serif: "Noto Serif TC", serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--cream);
+            color: var(--ink);
+            font-family: var(--font-serif);
+            line-height: 1.8;
+            scroll-behavior: smooth;
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 5%; }
+
+        /* 導覽列 */
+        nav {
+            position: fixed;
+            top: 0; width: 100%;
+            background: rgba(249, 243, 233, 0.85);
+            backdrop-filter: blur(15px);
+            z-index: 1000;
+            padding: 1.2rem 0;
+            border-bottom: 1px solid rgba(156, 126, 98, 0.1);
+            transition: 0.4s;
+        }
+
+        nav .container { display: flex; justify-content: space-between; align-items: center; }
+
+        .logo { font-size: 1.6rem; letter-spacing: 5px; color: var(--deep-forest); }
+        .logo small { font-size: 0.75rem; display: block; color: var(--clay); }
+
+        .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+        .nav-links a { text-decoration: none; color: var(--deep-forest); font-size: 1rem; transition: 0.3s; }
+        .nav-links a:hover { color: var(--clay); }
+
+        /* 標題樣式 */
+        .section-title {
+            font-size: 2.2rem; letter-spacing: 8px; color: var(--deep-forest);
+            margin-bottom: 3rem; position: relative;
+        }
+        .section-title:after {
+            content: ""; position: absolute; bottom: -15px; left: 0;
+            width: 60px; height: 1px; background: var(--clay);
+        }
+
+        /* 區塊通用 */
+        section { padding: 8rem 0; border-bottom: 1px solid rgba(158, 126, 102, 0.1); }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+
+        .real-image { width: 100%; border-radius: 15px; box-shadow: 0 15px 35px var(--shadow); transition: 0.6s; }
+        .real-image:hover { transform: scale(1.02); }
+
+        /* 卡片與按鈕 */
+        .card { background: #fff; padding: 1.5rem; border-radius: 20px; text-align: center; cursor: pointer; transition: 0.4s; }
+        .card:hover { transform: translateY(-10px); box-shadow: 0 20px 40px var(--shadow); }
+
+        .btn {
+            display: inline-block; padding: 0.8rem 2.5rem; border-radius: 50px;
+            text-decoration: none; letter-spacing: 2px; transition: 0.4s;
+            border: 1px solid var(--clay); color: var(--clay);
+        }
+        .btn:hover { background: var(--clay); color: #fff; }
+
+        /* --- 視覺化套餐選擇器樣式 --- */
+        .package-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 2rem; }
+        .package-card { cursor: pointer; }
+        .package-card input { display: none; }
+        .package-content {
+            background: rgba(255, 255, 255, 0.5); border: 1px solid transparent;
+            border-radius: 15px; overflow: hidden; position: relative; transition: 0.4s;
+        }
+        .package-content img { width: 100%; height: 100px; object-fit: cover; }
+        .package-text { padding: 10px; text-align: center; }
+        .package-text h4 { font-size: 1rem; }
+        .package-text span { font-size: 0.8rem; color: var(--clay); }
+        
+        .package-card input:checked + .package-content {
+            border-color: var(--clay); background: #fff; transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(156, 126, 107, 0.1);
+        }
+
+        /* 彈窗 Modal */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(47, 58, 44, 0.4); backdrop-filter: blur(8px);
+            display: none; justify-content: center; align-items: center; z-index: 2000;
+        }
+        .modal-overlay.active { display: flex; }
+        .modal-content {
+            background: var(--cream); width: 90%; max-width: 900px;
+            border-radius: 30px; padding: 3rem; position: relative;
+        }
+        .close-modal { position: absolute; top: 20px; right: 30px; font-size: 2rem; cursor: pointer; color: var(--clay); }
+
+        /* 表單輸入 */
+        .zen-form input, .zen-form select {
+            width: 100%; background: transparent; border: none;
+            border-bottom: 1px solid rgba(156, 126, 98, 0.4);
+            padding: 0.8rem 0; margin-bottom: 1.5rem; font-family: var(--font-serif);
+        }
+        .zen-form input:focus { outline: none; border-bottom-color: var(--clay); }
+
+        @media (max-width: 768px) {
+            .grid-2, .grid-3, .package-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="container">
+        <div class="logo">禪茶 · 陶瓷<small>Tea & Ceramics</small></div>
+        <ul class="nav-links">
+            <li><a href="#hero">初見</a></li>
+            <li><a href="#teas">茶品</a></li>
+            <li><a href="#ceramics">陶瓷</a></li>
+            <li><a href="#reservation">預約</a></li>
+        </ul>
+    </div>
+</nav>
+
+<section id="hero" style="padding-top: 10rem;">
+    <div class="container grid-2">
+        <div style="text-align: center;">
+            <svg width="200" height="200" viewBox="0 0 200 200" fill="none" stroke="#5d4a36" stroke-width="2">
+                <path d="M60,80 Q60,40 100,40 Q140,40 140,80 Q140,120 100,140 Q60,120 60,80" />
+                <path d="M140,75 L170,60" /><path d="M48,80 Q20,70 30,110" />
+            </svg>
+        </div>
+        <div>
+            <h1>品茶如參禪，陶瓷見本性</h1>
+            <p style="margin: 1.5rem 0;">這是一場關於泥土、水與時間的對話。預約您的專屬茶席。</p>
+            <a href="#reservation" class="btn">即刻探索</a>
+        </div>
+    </div>
+</section>
+
+<section id="ceramics">
+    <div class="container">
+        <h2 class="section-title">手作陶瓷</h2>
+        <div class="grid-3">
+            <div class="card" data-title="志野燒 · 茶碗" data-desc="如冬雪覆蓋的大地，厚實且溫潤。">
+                <img class="real-image" src="https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?auto=format&fit=crop&w=500&q=80">
+                <h4>志野燒 · 茶碗</h4>
+            </div>
+            <div class="card" data-title="柴燒 · 側把壺" data-desc="火與落灰的自然禮讚，每一把皆是唯一。">
+                <img class="real-image" src="https://images.unsplash.com/photo-1610701596007-11502861dcfa?auto=format&fit=crop&w=500&q=80">
+                <h4>柴燒 · 側把壺</h4>
+            </div>
+            <div class="card" data-title="汝釉 · 聞香杯" data-desc="雨過天青處，品味最純粹的茶香。">
+                <img class="real-image" src="https://images.unsplash.com/photo-1544350285-d1685728340d?auto=format&fit=crop&w=500&q=80">
+                <h4>汝釉 · 聞香杯</h4>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="reservation">
+    <div class="container" style="background: var(--stone); padding: 3rem; border-radius: 30px;">
+        <h2 class="section-title">預約茶席</h2>
+        <form id="resForm" class="zen-form">
+            <div class="package-grid">
+                <label class="package-card">
+                    <input type="radio" name="package" value="初心者" checked>
+                    <div class="package-content">
+                        <img src="https://images.unsplash.com/photo-1576092768241-dec231879fc3?w=300">
+                        <div class="package-text"><h4>初心席</h4><span>$600 / 人</span></div>
+                    </div>
+                </label>
+                <label class="package-card">
+                    <input type="radio" name="package" value="靜心者">
+                    <div class="package-content">
+                        <img src="https://images.unsplash.com/photo-1515696955266-4f67e13219e8?w=300">
+                        <div class="package-text"><h4>靜心席</h4><span>$980 / 人</span></div>
+                    </div>
+                </label>
+                <label class="package-card">
+                    <input type="radio" name="package" value="禪悅者">
+                    <div class="package-content">
+                        <img src="https://images.unsplash.com/photo-1545048702-793eec75f20c?w=300">
+                        <div class="package-text"><h4>禪悅席</h4><span>$1500 / 人</span></div>
+                    </div>
+                </label>
+            </div>
+
+            <div class="grid-2">
+                <input type="text" id="name" placeholder="您的稱呼" required>
+                <input type="tel" id="phone" placeholder="聯絡電話" required>
+            </div>
+            <button type="submit" class="btn" style="width: 100%; background: var(--clay); color: #fff;">確認預約</button>
+        </form>
+        <div id="feedback" style="display:none; text-align: center; margin-top: 2rem;">訊息已傳達，請靜候茶音。</div>
+    </div>
+</section>
+
+<div id="portfolioModal" class="modal-overlay">
+    <div class="modal-content">
+        <span class="close-modal">&times;</span>
+        <div class="grid-2">
+            <img id="modalImg" class="real-image" src="">
+            <div>
+                <h3 id="modalTitle"></h3>
+                <p id="modalDesc" style="margin-top: 1rem; color: #666;"></p>
+                <a href="#reservation" class="btn close-modal-btn" style="margin-top: 2rem;">詢問此作品</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    /* --- 3. 邏輯增強 JavaScript --- */
+    
+    // 彈窗邏輯
+    const modal = document.getElementById('portfolioModal');
+    const cards = document.querySelectorAll('.card');
+    const closeModal = document.querySelector('.close-modal');
+
+    cards.forEach(card => {
+        card.addEventListener('click', () => {
+            document.getElementById('modalTitle').innerText = card.dataset.title;
+            document.getElementById('modalDesc').innerText = card.dataset.desc;
+            document.getElementById('modalImg').src = card.querySelector('img').src;
+            modal.classList.add('active');
+        });
+    });
+
+    closeModal.onclick = () => modal.classList.remove('active');
+    window.onclick = (e) => { if(e.target == modal) modal.classList.remove('active'); };
+
+    // 表單邏輯
+    const resForm = document.getElementById('resForm');
+    resForm.onsubmit = (e) => {
+        e.preventDefault();
+        const pkg = document.querySelector('input[name="package"]:checked').value;
+        const name = document.getElementById('name').value
